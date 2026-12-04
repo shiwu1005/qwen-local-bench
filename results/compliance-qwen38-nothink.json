@@ -1,0 +1,50 @@
+{
+  "at": 1796378720011,
+  "model": "qwen3.8-flash-next",
+  "runs": 1,
+  "regimes": {
+    "minimal": {
+      "pass": 30,
+      "total": 30,
+      "rate": 100,
+      "byCat": {
+        "格式": 100,
+        "负向": 100,
+        "多约束": 100
+      }
+    },
+    "stuffed": {
+      "pass": 27,
+      "total": 30,
+      "rate": 90,
+      "byCat": {
+        "格式": 90,
+        "负向": 90,
+        "多约束": 90
+      }
+    }
+  },
+  "cases": [
+    {
+      "regime": "stuffed",
+      "id": "A5",
+      "cat": "格式",
+      "ok": false,
+      "out": "我是你的本地 AI 管家。"
+    },
+    {
+      "regime": "stuffed",
+      "id": "B5",
+      "cat": "负向",
+      "ok": false,
+      "out": "我是 Ash，你的本地 AI 管家。\n\n我不整那些虚的，只干实事：查资料、调工具、记要点。说话直来直去，不绕弯子。\n\n有啥要办的，直接说。"
+    },
+    {
+      "regime": "stuffed",
+      "id": "C5",
+      "cat": "多约束",
+      "ok": false,
+      "out": "我能查文件、跑命令、管日程，帮你处理杂事。"
+    }
+  ]
+}
