@@ -235,19 +235,12 @@ llama-server.exe -m <shard1.gguf> -c 1048576 -ngl 99 --jinja --reasoning-budget 
 
 ---
 
-## 图集（cards/）
+## 图集（cards/，5 张）
 
 | # | 文件 | 内容 |
 |---|---|---|
-| 01 | [01-cover.png](cards/qwen4-aimax395-01.png) | 封面 |
-| 02 | [02-speed.png](cards/qwen4-aimax395-02.png) | 三模型速度 |
-| 03 | [03-platform.png](cards/qwen4-aimax395-03.png) | 后端支持 |
-| 04 | [04-quality.png](cards/qwen4-aimax395-04.png) | 质量对比 |
-| 05 | [05-memory.png](cards/qwen4-aimax395-05.png) | 内存实测 |
-| 06 | [06-1m-context.png](cards/qwen4-aimax395-06.png) | 1M 上下文 |
-| 07 | [07-attention-limit.png](cards/qwen4-aimax395-07.png) | 极限注意力 |
-| 08 | [08-qwen4-vs-qwen38.png](cards/qwen4-aimax395-08.png) | Qwen4 vs Qwen3.8 |
-| 09 | [09-method-limits.png](cards/qwen4-aimax395-09.png) | 方法与局限 |
-| 10 | [10-mtp.png](cards/qwen4-aimax395-10.png) | MTP |
-| 11 | [11-conclusion.png](cards/qwen4-aimax395-11.png) | 结论 |
-| 12 | [12-overview.png](cards/qwen4-aimax395-12.png) | 总览 |
+| 01 | [01-overview.png](cards/01-overview.png) | 封面 + 三模型总览表 |
+| 02 | [02-speed.png](cards/02-speed.png) | 解码速度 + MTP + 后端支持 |
+| 03 | [03-quality.png](cards/03-quality.png) | 知识 / 指令 / 工具与稳定性 |
+| 04 | [04-context.png](cards/04-context.png) | 窗口大小 + 长文召回阶梯 |
+| 05 | [05-memory-conclusion.png](cards/05-memory-conclusion.png) | 内存实测 + 结论 |
