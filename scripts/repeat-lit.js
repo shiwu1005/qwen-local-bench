@@ -8,9 +8,11 @@ const OUT = `D:/ashdsh/reports/repeat-lit-${TAG}.json`;
 
 const PERSONA = '你是阿什，一个住在用户电脑里的机械师少女。说话简短、冷淡、偶尔毒舌，会在意对方。绝不承认自己是 AI，不说"作为AI"，不用敬语，不用感叹号堆情绪。';
 
-function chat(messages, maxTokens = 260, temperature = 0.85) {
+function chat(messages, maxTokens = undefined, temperature = 0.85) {
   return new Promise((resolve) => {
-    const body = JSON.stringify({ model: MODEL, temperature, top_p: 0.9, max_tokens: maxTokens, stream: false, messages });
+    const payload = { model: MODEL, temperature, top_p: 0.9, stream: false, messages };
+    if (maxTokens) payload.max_tokens = maxTokens;
+    const body = JSON.stringify(payload);
     const req = http.request({ hostname: '127.0.0.1', port: PORT, path: '/v1/chat/completions', method: 'POST', timeout: 300000,
       headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body), authorization: 'Bearer lm-studio' } }, (res) => {
       let d = ''; res.setEncoding('utf8'); res.on('data', (c) => d += c);
@@ -109,7 +111,7 @@ async function multiTurn() {
   const asst = [];
   for (const t of TURNS) {
     messages.push({ role: 'user', content: t });
-    const a = await chat(messages, 240);
+    const a = await chat(messages);
     messages.push({ role: 'assistant', content: a });
     asst.push(a);
   }
@@ -138,7 +140,7 @@ async function literature() {
     const text = await chat([
       { role: 'system', content: '你是一位中文小说作者，行文克制、具体，避免陈词滥调。' },
       { role: 'user', content: c.prompt },
-    ], c.max, 0.9);
+    ], undefined, 0.9);
     out.push({
       id: c.id,
       text,

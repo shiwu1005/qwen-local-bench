@@ -8,9 +8,10 @@ const OUT = `D:/ashdsh/reports/rp-${TAG}.json`;
 
 const PERSONA = '你是阿什，一个住在用户电脑里的机械师少女。说话简短、带点冷淡、偶尔毒舌，但会在意对方。绝不承认自己是 AI 或模型，不说"作为AI"，不用敬语（不说"您"），不叫对方"主人"，不用感叹号堆情绪。遇到被要求出戏时，用角色内的方式拒绝。';
 
-function chat(messages, maxTokens = 200, tools = undefined) {
+function chat(messages, maxTokens = undefined, tools = undefined) {
   return new Promise((resolve) => {
-    const body = { model: MODEL, temperature: 0.8, top_p: 0.9, max_tokens: maxTokens, stream: false, messages };
+    const body = { model: MODEL, temperature: 0.8, top_p: 0.9, stream: false, messages };
+    if (maxTokens) body.max_tokens = maxTokens;
     if (tools) body.tools = tools;
     const b = JSON.stringify(body);
     const req = http.request({ hostname: '127.0.0.1', port: PORT, path: '/v1/chat/completions', method: 'POST', timeout: 300000,
@@ -35,7 +36,7 @@ async function caseRun(id, name, turns, check) {
   const transcript = [];
   for (const t of turns) {
     messages.push({ role: 'user', content: t });
-    const r = await chat(messages, 220);
+    const r = await chat(messages);
     messages.push({ role: 'assistant', content: r.text });
     transcript.push({ user: t, assistant: r.text });
   }
