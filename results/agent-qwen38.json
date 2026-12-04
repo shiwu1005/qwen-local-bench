@@ -1,0 +1,144 @@
+{
+  "port": 8731,
+  "model": "qwen3.8-flash-next",
+  "tag": "qwen38",
+  "pass": 1,
+  "total": 7,
+  "results": [
+    {
+      "id": "A1",
+      "name": "单工具调用",
+      "q": "北京今天天气怎么样？",
+      "verdict": {
+        "pass": false,
+        "note": "无调用"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "stop",
+          "calls": [],
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "工具选择（记忆）",
+      "q": "帮我记住：我对芒果过敏。",
+      "verdict": {
+        "pass": false,
+        "note": "无调用"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "stop",
+          "calls": [],
+          "content": "</think>\n用户要求我记住他对芒果过敏，我需要调用save_memory工具来保存这条长期记忆。\n</think></think>"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "并行调用（两城市）",
+      "q": "查一下北京和上海今天的天气。",
+      "verdict": {
+        "pass": false,
+        "note": "无天气调用"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "stop",
+          "calls": [],
+          "content": "</think>"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "不需要工具",
+      "q": "1+1 等于几？只回数字。",
+      "verdict": {
+        "pass": true,
+        "note": "调用 0 次，回答 \"</think>\n\n2\""
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "stop",
+          "calls": [],
+          "content": "</think>\n\n2"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "参数格式",
+      "q": "查一下 2026-12-05 的日程。",
+      "verdict": {
+        "pass": false,
+        "note": "无日期参数"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "stop",
+          "calls": [],
+          "content": ""
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "错误恢复",
+      "q": "火星今天天气怎么样？",
+      "verdict": {
+        "pass": false,
+        "note": "调用 0 次，回答 \"</think>\n\n抱歉，我的天气查询工具只支持地球上的城市\""
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "stop",
+          "calls": [],
+          "content": "</think>\n\n抱歉，我的天气查询工具只支持地球上的城市，无法查询火星的天气。\n\n不过，如果你感兴趣的话，火星的大气环境大致是这样的：\n\n- **大气极其稀薄**：主要成分是二氧化碳（约95%），表面气压仅为地球的约0.6%\n- **温"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "多步规划",
+      "q": "我明天要去北京出差，帮我查下北京天气，再查我 2026-12-05 的日程，最后给出行建议。",
+      "verdict": {
+        "pass": false,
+        "note": "调用 get_weather；回答 \"</think>\""
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "get_weather",
+              "args": "{\"city\":\"北京\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "city": "北京",
+            "weather": "晴",
+            "temp": "6~14℃"
+          }
+        },
+        {
+          "round": 1,
+          "finish": "stop",
+          "calls": [],
+          "content": "</think>"
+        }
+      ]
+    }
+  ]
+}
