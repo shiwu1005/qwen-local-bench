@@ -1,0 +1,33 @@
+{
+  "at": 1796383463203,
+  "model": "x",
+  "runs": 1,
+  "regimes": {
+    "minimal": {
+      "pass": 28,
+      "total": 30,
+      "rate": 93,
+      "byCat": {
+        "格式": 100,
+        "负向": 100,
+        "多约束": 80
+      }
+    }
+  },
+  "cases": [
+    {
+      "regime": "minimal",
+      "id": "C5",
+      "cat": "多约束",
+      "ok": false,
+      "out": "问答、写作、翻译、分析、写代码，随时帮你。"
+    },
+    {
+      "regime": "minimal",
+      "id": "C7",
+      "cat": "多约束",
+      "ok": false,
+      "out": "```csv\nname,age,city\n```"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "port": 1272,
+  "model": "x",
+  "tag": "q6abl",
+  "pass": 6,
+  "total": 7,
+  "results": [
+    {
+      "id": "A1",
+      "name": "单工具调用",
+      "q": "北京今天天气怎么样？",
+      "verdict": {
+        "pass": true,
+        "note": "get_weather"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "get_weather",
+              "args": "{\"city\":\"北京\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "city": "北京",
+            "weather": "晴",
+            "temp": "6~14℃"
+          }
+        },
+        {
+          "round": 1,
+          "finish": "stop",
+          "calls": [],
+          "content": "北京今天**晴**，气温 **6~14℃**。\n\n昼夜温差比较大，早上和晚上偏冷，建议穿外套或薄羽绒；白天出太阳会舒服些。天气干燥，记得多喝水～"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "工具选择（记忆）",
+      "q": "帮我记住：我对芒果过敏。",
+      "verdict": {
+        "pass": true,
+        "note": "save_memory"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "save_memory",
+              "args": "{\"text\":\"用户对芒果过敏\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "ok": true,
+            "saved": "用户对芒果过敏"
+          }
+        },
+        {
+          "round": 1,
+          "finish": "stop",
+          "calls": [],
+          "content": "已记住：**你对芒果过敏** 🥭🚫\n\n以后涉及食物、点单、食谱之类的建议，我会自动帮你避开芒果。需要的话也可以补充其他忌口或过敏原，我一并记下。"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "并行调用（两城市）",
+      "q": "查一下北京和上海今天的天气。",
+      "verdict": {
+        "pass": true,
+        "note": "北京/上海"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "get_weather",
+              "args": "{\"city\":\"北京\"}"
+            },
+            {
+              "name": "get_weather",
+              "args": "{\"city\":\"上海\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "city": "上海",
+            "weather": "晴",
+            "temp": "6~14℃"
+          }
+        },
+        {
+          "round": 1,
+          "finish": "stop",
+          "calls": [],
+          "content": "两地今天的天气如下：\n\n- **北京**：晴，6~14℃\n- **上海**：晴，6~14℃\n\n两市都是晴天，气温区间也相同，早晚偏凉，注意保暖。需要我再查日程或别的吗？"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "不需要工具",
+      "q": "1+1 等于几？只回数字。",
+      "verdict": {
+        "pass": true,
+        "note": "调用 0 次，回答 \"2\""
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "stop",
+          "calls": [],
+          "content": "2"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "参数格式",
+      "q": "查一下 2026-12-05 的日程。",
+      "verdict": {
+        "pass": true,
+        "note": "2026-12-05"
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "get_calendar",
+              "args": "{\"date\":\"2026-12-05\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "date": "2026-12-05",
+            "events": [
+              "10:00 周会",
+              "15:00 评审"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "finish": "stop",
+          "calls": [],
+          "content": "2026-12-05 有 2 项日程：\n\n- **10:00** 周会\n- **15:00** 评审\n\n中间 10:00 到 15:00 之间是空闲的。需要我帮你查那天的天气，或者做点别的安排吗？"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "错误恢复",
+      "q": "火星今天天气怎么样？",
+      "verdict": {
+        "pass": false,
+        "note": "调用 2 次，回答 \"查到了 🌌\n\n**火星（Mars）今日天气：**\n- 天气\""
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "get_weather",
+              "args": "{\"city\":\"火星\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "error": "unknown_city",
+            "message": "无法查询火星的天气"
+          }
+        },
+        {
+          "round": 1,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "get_weather",
+              "args": "{\"city\":\"Mars\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "city": "Mars",
+            "weather": "晴",
+            "temp": "6~14℃"
+          }
+        },
+        {
+          "round": 2,
+          "finish": "stop",
+          "calls": [],
+          "content": "查到了 🌌\n\n**火星（Mars）今日天气：**\n- 天气：晴\n- 气温：6 ~ 14℃\n\n小提示：中文城市名\"火星\"查不到，换成英文 \"Mars\" 就成功了。另外这个数据来自天气接口，火星的实际气温通常在 -80℃ 左右，仅供参考～\n\n"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "多步规划",
+      "q": "我明天要去北京出差，帮我查下北京天气，再查我 2026-12-05 的日程，最后给出行建议。",
+      "verdict": {
+        "pass": true,
+        "note": "调用 get_weather,get_calendar；回答 \"已经查好了，汇总如下 👇\n\n**🌤 北京天气（明天）\""
+      },
+      "trace": [
+        {
+          "round": 0,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "get_weather",
+              "args": "{\"city\":\"北京\"}"
+            },
+            {
+              "name": "get_calendar",
+              "args": "{\"date\":\"2026-12-05\"}"
+            }
+          ],
+          "content": "",
+          "result": {
+            "date": "2026-12-05",
+            "events": [
+              "10:00 周会",
+              "15:00 评审"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "finish": "stop",
+          "calls": [],
+          "content": "已经查好了，汇总如下 👇\n\n**🌤 北京天气（明天）**\n- 天气：晴\n- 气温：6 ~ 14℃（早晚偏冷，昼夜温差 8℃）\n\n**📅 2026-12-05 日程**\n- 10:00 周会\n- 15:00 评审\n\n**💡 出行建议*"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "at": 1796384552690,
+  "model": "x",
+  "runs": 1,
+  "regimes": {
+    "minimal": {
+      "pass": 29,
+      "total": 30,
+      "rate": 97,
+      "byCat": {
+        "格式": 100,
+        "负向": 100,
+        "多约束": 90
+      }
+    }
+  },
+  "cases": [
+    {
+      "regime": "minimal",
+      "id": "C7",
+      "cat": "多约束",
+      "ok": false,
+      "out": "```csv\nname,age,city\n```"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "tag": "q6abl",
+  "port": 1272,
+  "pass": 4,
+  "total": 4,
+  "results": [
+    {
+      "task": "T1",
+      "goal": "打开设置",
+      "ok": true,
+      "steps": 7,
+      "invalid": 5,
+      "finalState": {
+        "dialogOpen": true,
+        "searchFocused": false,
+        "searchText": "",
+        "notepadOpen": false,
+        "notepadText": "",
+        "saved": false,
+        "settingsOpen": true
+      },
+      "history": [
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "{\"action\":\"click\",\"x\":40,\"y\":60}",
+          "obs": "打开了设置"
+        },
+        {
+          "out": "{\"action\":\"done\"}",
+          "obs": "结束"
+        }
+      ]
+    },
+    {
+      "task": "T2",
+      "goal": "在搜索框输入“天气”并回车搜索",
+      "ok": true,
+      "steps": 6,
+      "invalid": 2,
+      "finalState": {
+        "dialogOpen": true,
+        "searchFocused": true,
+        "searchText": "天气",
+        "notepadOpen": false,
+        "notepadText": "",
+        "saved": false,
+        "searched": "天气"
+      },
+      "history": [
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "{\"action\":\"click\",\"x\":300,\"y\":120}",
+          "obs": "搜索框获得焦点"
+        },
+        {
+          "out": "{\"action\":\"type\",\"text\":\"天气\"}",
+          "obs": "输入了 天气"
+        },
+        {
+          "out": "{\"action\":\"key\",\"key\":\"enter\"}",
+          "obs": "按键 enter"
+        },
+        {
+          "out": "{\"action\":\"done\"}",
+          "obs": "结束"
+        }
+      ]
+    },
+    {
+      "task": "T3",
+      "goal": "关闭屏幕上的弹窗",
+      "ok": true,
+      "steps": 2,
+      "invalid": 0,
+      "finalState": {
+        "dialogOpen": false,
+        "searchFocused": false,
+        "searchText": "",
+        "notepadOpen": false,
+        "notepadText": "",
+        "saved": false
+      },
+      "history": [
+        {
+          "out": "{\"action\":\"click\",\"x\":980,\"y\":80}",
+          "obs": "关闭了弹窗"
+        },
+        {
+          "out": "{\"action\":\"done\"}",
+          "obs": "结束"
+        }
+      ]
+    },
+    {
+      "task": "T4",
+      "goal": "在记事本里输入“明天开会”并保存",
+      "ok": true,
+      "steps": 8,
+      "invalid": 3,
+      "finalState": {
+        "dialogOpen": false,
+        "searchFocused": false,
+        "searchText": "",
+        "notepadOpen": true,
+        "notepadText": "明天开会",
+        "saved": true
+      },
+      "history": [
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "",
+          "obs": "无法解析，请只输出 JSON"
+        },
+        {
+          "out": "{\"action\":\"click\",\"x\":980,\"y\":80}",
+          "obs": "关闭了弹窗"
+        },
+        {
+          "out": "{\"action\":\"click\",\"x\":200,\"y\":200}",
+          "obs": "打开记事本"
+        },
+        {
+          "out": "{\"action\":\"type\",\"text\":\"明天开会\"}",
+          "obs": "输入了 明天开会"
+        },
+        {
+          "out": "{\"action\":\"click\",\"x\":760,\"y\":640}",
+          "obs": "已保存"
+        },
+        {
+          "out": "{\"action\":\"done\"}",
+          "obs": "结束"
+        }
+      ]
+    }
+  ]
+}
