@@ -4,6 +4,8 @@
 **运行时**：llama.cpp b12973（Vulkan）、qwenox 引擎
 **日期**：2026-12-04　**版本**：v4（精简版）
 
+> 仓库结构：`README.md`（报告）· `cards/`（12 张图）· `scripts/`（复现脚本）· `results/`（原始结果）
+
 ---
 
 ## 摘要
@@ -225,8 +227,27 @@ llama-server.exe -m <shard1.gguf> -c 1048576 -ngl 99 --jinja --reasoning-budget 
 
 | 文件 | 内容 |
 |---|---|
-| `knowledge-bench/report.json` | Qwen4 知识明细（97%） |
-| `knowledge-bench/report-v2.json` | Qwen3.8 知识明细（89%） |
-| `tests/compliance-report.json` | 指令遵循明细 |
-| `tests/*` | 速度、召回、工具、MTP 脚本 |
-| `reports/cards/` | 图集（11 张） |
+| `results/report.json` | Qwen4 知识明细（97%） |
+| `results/report-v2.json` | Qwen3.8 知识明细（89%） |
+| `results/compliance-report.json` | 指令遵循明细 |
+| `scripts/*` | 速度、召回、工具、MTP 脚本 |
+| `cards/` | 图集（11 张） |
+
+---
+
+## 图集（cards/）
+
+| # | 文件 | 内容 |
+|---|---|---|
+| 01 | [01-cover.png](cards/qwen4-aimax395-01.png) | 封面 |
+| 02 | [02-speed.png](cards/qwen4-aimax395-02.png) | 三模型速度 |
+| 03 | [03-platform.png](cards/qwen4-aimax395-03.png) | 后端支持 |
+| 04 | [04-quality.png](cards/qwen4-aimax395-04.png) | 质量对比 |
+| 05 | [05-memory.png](cards/qwen4-aimax395-05.png) | 内存实测 |
+| 06 | [06-1m-context.png](cards/qwen4-aimax395-06.png) | 1M 上下文 |
+| 07 | [07-attention-limit.png](cards/qwen4-aimax395-07.png) | 极限注意力 |
+| 08 | [08-qwen4-vs-qwen38.png](cards/qwen4-aimax395-08.png) | Qwen4 vs Qwen3.8 |
+| 09 | [09-method-limits.png](cards/qwen4-aimax395-09.png) | 方法与局限 |
+| 10 | [10-mtp.png](cards/qwen4-aimax395-10.png) | MTP |
+| 11 | [11-conclusion.png](cards/qwen4-aimax395-11.png) | 结论 |
+| 12 | [12-overview.png](cards/qwen4-aimax395-12.png) | 总览 |
