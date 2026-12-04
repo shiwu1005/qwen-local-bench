@@ -32,7 +32,7 @@
 | 项目 | 配置 |
 |---|---|
 | CPU / GPU | Ryzen AI Max+ 395（16C/32T）/ Radeon 8060S（RDNA3.5，UMA） |
-| 内存 | 128GB LPDDR5X-8533；系统 111.6GB / GPU 池 83.0GB |
+| 内存 | 128GB LPDDR5X-8533；系统 111.6GB / 显存 16.2GB 专用 + 91.5GB 共享 |
 | 驱动 | 32.0.31041.1004 |
 | 软件 | llama.cpp b12973；torch 2.12.0+rocm7.14.0；LM Studio 2.80.1；Ollama 0.40.16 |
 
