@@ -1,0 +1,9 @@
+[06:47:05] === Qwen4 attention ladder (Qwen3.8 standard) start ===
+[06:47:10] 4000 chars: prompt=5262 tok, 6s, "XJ7-4821", HIT
+[06:47:28] 20000 chars: prompt=15662 tok, 17s, "XJ7-4821", HIT
+[06:48:28] 60000 chars: prompt=36462 tok, 60s, "XJ7-4821", HIT
+[06:53:06] 160000 chars: prompt=98862 tok, 279s, "XJ7-4821", HIT
+[06:59:36] 200000 chars: prompt=124862 tok, 390s, "XJ7-4821", HIT
+[07:11:19] 320000 chars: prompt=197662 tok, 703s, "XJ7-4821", HIT
+[07:30:37] 480000 chars: prompt=291262 tok, 1158s, "XJ7-4821", HIT
+[07:30:37] === done ===
