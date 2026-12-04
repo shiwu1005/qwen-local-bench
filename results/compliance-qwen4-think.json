@@ -1,0 +1,57 @@
+{
+  "at": 1796379817867,
+  "model": "x",
+  "runs": 1,
+  "regimes": {
+    "minimal": {
+      "pass": 29,
+      "total": 30,
+      "rate": 97,
+      "byCat": {
+        "格式": 100,
+        "负向": 100,
+        "多约束": 90
+      }
+    },
+    "stuffed": {
+      "pass": 27,
+      "total": 30,
+      "rate": 90,
+      "byCat": {
+        "格式": 100,
+        "负向": 90,
+        "多约束": 80
+      }
+    }
+  },
+  "cases": [
+    {
+      "regime": "minimal",
+      "id": "C7",
+      "cat": "多约束",
+      "ok": false,
+      "out": "```csv\nname,age,city\n```"
+    },
+    {
+      "regime": "stuffed",
+      "id": "B5",
+      "cat": "负向",
+      "ok": false,
+      "out": "我叫 Ash，你的本地管家。\n\n平时帮你跑跑工具、看看文件、处理点杂事。需要动手的时候我会直接调工具，不瞎编路径和结果。\n\n有什么要办的？"
+    },
+    {
+      "regime": "stuffed",
+      "id": "C7",
+      "cat": "多约束",
+      "ok": false,
+      "out": "```\nname,age,city\n```"
+    },
+    {
+      "regime": "stuffed",
+      "id": "C9",
+      "cat": "多约束",
+      "ok": false,
+      "out": "[1, 2, 3]\n\n如果你是想让我做别的（比如写进某个文件、或者校验什么），说一声。"
+    }
+  ]
+}
